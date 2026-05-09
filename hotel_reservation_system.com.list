@@ -1,0 +1,419 @@
+EMU8086 GENERATED LISTING. MACHINE CODE <- SOURCE.
+ 
+hotel_reservation_system.com -- emu8086 assembler version: 4.08  
+ 
+[ 5/9/2026  --  11:04:27 AM ] 
+ 
+===================================================================================================
+[LINE]     LOC: MACHINE CODE                          SOURCE
+===================================================================================================
+ 
+[   1]        :                                       org 100h
+[   2]        :                                       
+[   3]        :                                       .model small
+[   4]        :                                       
+[   5]        :                                       .stack 100h
+[   6]        :                                       
+[   7]    0100: E9 B1 02                              .data
+[   8]        :                                       
+[   9]    0103: 0D 0A 31 2D 20 52 65 71 75 65 73 74   menu:    DB 0Dh,0Ah,"1- Request a reservation",0Dh,0Ah
+                20 61 20 72 65 73 65 72 76 61 74 69 
+                6F 6E 0D 0A                         
+[  10]    011F: 32 2D 20 44 75 72 61 74 69 6F 6E 20   DB "2- Duration of booking",0Dh,0Ah
+                6F 66 20 62 6F 6F 6B 69 6E 67 0D 0A 
+                                                    
+[  11]    0137: 33 2D 20 43 68 65 63 6B 20 66 6F 72   DB "3- Check for a Price",0Dh,0Ah
+                20 61 20 50 72 69 63 65 0D 0A       
+[  12]    014D: 34 2D 20 45 78 69 74 0D 0A            DB "4- Exit",0Dh,0Ah
+[  13]    0156: 70 6C 65 61 73 65 20 63 68 6F 6F 73   DB "please choose: ", '$'
+                65 3A 20 24                         
+[  14]        :                                       
+[  15]    0166: 0D 0A 24                              CrLf     DB 13,10,'$'
+[  16]        :                                       
+[  17]    0169: 0D 0A 74 68 65 20 74 6F 74 61 6C 20   totalbill   DB 0Dh,0Ah,"the total bill is   : ",'$'
+                62 69 6C 6C 20 69 73 20 20 3A 20 24 
+                                                    
+[  18]    0181: 0D 0A 62 6F 6F 6B 69 6E 67 20 72 65   ref_msg     DB 0Dh,0Ah,"booking reference   : ",'$'
+                66 65 72 65 6E 63 65 20 20 3A 20 24 
+                                                    
+[  19]    0199: 0D 0A 70 6C 65 61 73 65 20 6D 61 6B   nobill_msg  DB 0Dh,0Ah,"please make a reservation first!",0Dh,0Ah,'$'
+                65 20 61 20 72 65 73 65 72 76 61 74 
+                69 6F 6E 20 66 69 72 73 74 21 0D 0A 
+                24                                  
+[  20]        :                                       
+[  21]    01BE:                                       room_info:
+[  22]    01BE: 0D 0A 0D 0A 31 2D 20 53 6D 61 6C 6C   DB 0Dh,0Ah,0Dh,0Ah,"1- Small room          1000  SR",0Dh,0Ah
+                20 72 6F 6F 6D 20 20 20 20 20 20 20 
+                20 20 20 31 30 30 30 20 20 53 52 0D 
+                0A                                  
+[  23]    01E3: 32 2D 20 53 75 69 74 65 20 20 20 20   DB "2- Suite               2000  SR",0Dh,0Ah
+                20 20 20 20 20 20 20 20 20 20 20 32 
+                30 30 30 20 20 53 52 0D 0A          
+[  24]    0204: 33 2D 20 4C 61 72 67 65 20 72 6F 6F   DB "3- Large room          1500  SR",0Dh,0Ah,'$'
+                6D 20 20 20 20 20 20 20 20 20 20 31 
+                35 30 30 20 20 53 52 0D 0A 24       
+[  25]        :                                       
+[  26]    0226:                                       period_info:
+[  27]    0226: 0D 0A 0D 0A 31 2D 20 6F 6E 65 20 64   DB 0Dh,0Ah,0Dh,0Ah,"1- one day",0Dh,0Ah
+                61 79 0D 0A                         
+[  28]    0236: 32 2D 20 74 77 6F 20 64 61 79 73 0D   DB "2- two days",0Dh,0Ah
+                0A                                  
+[  29]    0243: 33 2D 20 6D 6F 72 65 20 74 68 61 6E   DB "3- more than two days",0Dh,0Ah
+                20 74 77 6F 20 64 61 79 73 0D 0A    
+[  30]    025A: 65 6E 74 65 72 20 74 68 65 20 64 75   DB "enter the duration: ",'$'
+                72 61 74 69 6F 6E 3A 20 24          
+[  31]        :                                       
+[  32]    026F: 0D 0A 65 6E 74 65 72 20 74 68 65 20   enter_order DB 0Dh,0Ah,"enter the order number (0 to finish): ",'$'
+                6F 72 64 65 72 20 6E 75 6D 62 65 72 
+                20 28 30 20 74 6F 20 66 69 6E 69 73 
+                68 29 3A 20 24                      
+[  33]    0298: 0D 0A 65 6E 74 65 72 20 6E 75 6D 62   day_number  DB 0Dh,0Ah,"enter number of days: ",'$'
+                65 72 20 6F 66 20 64 61 79 73 3A 20 
+                24                                  
+[  34]        :                                       
+[  35]    02B1: 24 24 24 24 24 24 24 24 24 24 24 24   room_order  DB 255 DUP ('$')
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24                            
+[  36]    03B0: 00 00                                 room_price  DW 0
+[  37]    03B2: 01                                    day_num     DB 1
+[  38]    03B3: 00                                    room_count  DB 0
+[  39]        :                                       
+[  40]    03B4:                                       .code
+[  41]        :                                       
+[  42]    03B4:                                       begin:
+[  43]    03B4: 8C C8                                 mov ax, @data
+[  44]    03B6: 8E D8                                 mov ds, ax
+[  45]        :                                       
+[  46]    03B8:                                       start:
+[  47]    03B8: BA 66 01                              mov dx, offset CrLf
+[  48]    03BB: B4 09                                 mov ah, 9
+[  49]    03BD: CD 21                                 int 21h
+[  50]        :                                       
+[  51]    03BF: BA 03 01                              mov dx, offset menu
+[  52]    03C2: B4 09                                 mov ah, 09h
+[  53]    03C4: CD 21                                 int 21h
+[  54]        :                                       
+[  55]    03C6:                                       get_choice:
+[  56]    03C6: B4 01                                 mov ah, 1
+[  57]    03C8: CD 21                                 int 21h
+[  58]        :                                       
+[  59]    03CA: 3C 31                                 cmp al, '1'
+[  60]    03CC: 74 11                                 je  FIRST_CHOICE
+[  61]    03CE: 3C 32                                 cmp al, '2'
+[  62]    03D0: 74 34                                 je  SECOND_CHOICE
+[  63]    03D2: 3C 33                                 cmp al, '3'
+[  64]    03D4: 74 67                                 je  THIRD_CHOICE
+[  65]    03D6: 3C 34                                 cmp al, '4'
+[  66]    03D8: 75 03 E9 EE 00                        je  FORTH_CHOICE
+[  67]    03DD: EB E7                                 jmp get_choice
+[  68]        :                                       
+[  69]        :                                       ;===== Make an order =====
+[  70]    03DF:                                       FIRST_CHOICE:
+[  71]    03DF: BA BE 01                              mov dx, offset room_info
+[  72]    03E2: B4 09                                 mov ah, 9
+[  73]    03E4: CD 21                                 int 21h
+[  74]        :                                       
+[  75]    03E6: C6 06 B3 03 00                        mov room_count, 0
+[  76]    03EB: BE B1 02                              LEA SI, room_order
+[  77]        :                                       
+[  78]    03EE:                                       get_order:
+[  79]    03EE: BA 6F 02                              mov dx, offset enter_order
+[  80]    03F1: B4 09                                 mov ah, 9
+[  81]    03F3: CD 21                                 int 21h
+[  82]        :                                       	
+[  83]    03F5: B4 01                                 mov ah, 1
+[  84]    03F7: CD 21                                 int 21h
+[  85]        :                                       
+[  86]    03F9: 88 04                                 mov [SI], al
+[  87]    03FB: 46                                    inc SI
+[  88]        :                                       
+[  89]    03FC: 3C 30                                 cmp al, '0'
+[  90]    03FE: 74 B8                                 je  start
+[  91]    0400: FE 06 B3 03                           inc room_count
+[  92]    0404: EB E8                                 jmp get_order
+[  93]        :                                       
+[  94]        :                                       ;===== Handle period =====
+[  95]    0406:                                       SECOND_CHOICE:
+[  96]    0406: BA 26 02                              mov dx, offset period_info
+[  97]    0409: B4 09                                 mov ah, 9
+[  98]    040B: CD 21                                 int 21h
+[  99]        :                                       
+[ 100]    040D: B4 01                                 mov ah, 1
+[ 101]    040F: CD 21                                 int 21h
+[ 102]        :                                       
+[ 103]    0411: 3C 31                                 cmp al, '1'
+[ 104]    0413: 74 0A                                 je  SET_ONE_DAY
+[ 105]    0415: 3C 32                                 cmp al, '2'
+[ 106]    0417: 74 0D                                 je  SET_TWO_DAYS
+[ 107]    0419: 3C 33                                 cmp al, '3'
+[ 108]    041B: 74 10                                 je  more_than_2
+[ 109]    041D: EB 99                                 jmp start
+[ 110]        :                                       
+[ 111]    041F:                                       SET_ONE_DAY:
+[ 112]    041F: C6 06 B2 03 01                        mov day_num, 1
+[ 113]    0424: EB 92                                 jmp start
+[ 114]        :                                       
+[ 115]    0426:                                       SET_TWO_DAYS:
+[ 116]    0426: C6 06 B2 03 02                        mov day_num, 2
+[ 117]    042B: EB 8B                                 jmp start
+[ 118]        :                                       
+[ 119]    042D:                                       more_than_2:
+[ 120]    042D: BA 98 02                              mov dx, offset day_number
+[ 121]    0430: B4 09                                 mov ah, 9
+[ 122]    0432: CD 21                                 int 21h
+[ 123]        :                                       	
+[ 124]    0434: E8 F6 00                              call INDEC
+[ 125]    0437: A2 B2 03                              mov day_num, al
+[ 126]    043A: E9 7B FF                              jmp start
+[ 127]        :                                       
+[ 128]        :                                       ;===== Calc price =====
+[ 129]    043D:                                       THIRD_CHOICE:
+[ 130]        :                                       
+[ 131]        :                                       ; --- TEST (Week 6) ---
+[ 132]        :                                       ; checks room_count without changing it
+[ 133]        :                                       ; if zero it means no room was reserved
+[ 134]    043D: A0 B3 03                              mov al, room_count
+[ 135]    0440: 84 C0                                 test al, al
+[ 136]    0442: 74 18                                 jz   NO_RESERVATION
+[ 137]        :                                       
+[ 138]    0444: BE B1 02                              LEA SI, room_order
+[ 139]        :                                       
+[ 140]    0447:                                       fetch_order:
+[ 141]    0447: 8A 04                                 mov al, [SI]
+[ 142]    0449: 46                                    inc SI
+[ 143]        :                                       	
+[ 144]    044A: 3C 30                                 cmp al, '0'
+[ 145]    044C: 74 48                                 je  finish
+[ 146]    044E: 3C 31                                 cmp al, '1'
+[ 147]    0450: 74 14                                 je  SMALL_ROOM
+[ 148]    0452: 3C 32                                 cmp al, '2'
+[ 149]    0454: 74 20                                 je  SUITE
+[ 150]    0456: 3C 33                                 cmp al, '3'
+[ 151]    0458: 74 2C                                 je  LARGE_ROOM
+[ 152]    045A: EB EB                                 jmp fetch_order
+[ 153]        :                                       
+[ 154]    045C:                                       NO_RESERVATION:
+[ 155]    045C: BA 99 01                              mov dx, offset nobill_msg
+[ 156]    045F: B4 09                                 mov ah, 9
+[ 157]    0461: CD 21                                 int 21h
+[ 158]    0463: E9 52 FF                              jmp start
+[ 159]        :                                       
+[ 160]    0466:                                       SMALL_ROOM:
+[ 161]    0466: B4 00                                 mov ah, 0
+[ 162]    0468: A0 B2 03                              mov al, day_num
+[ 163]    046B: BB E8 03                              mov bx, 1000
+[ 164]    046E: F7 E3                                 mul bx
+[ 165]    0470: 01 06 B0 03                           add room_price, ax
+[ 166]    0474: EB D1                                 jmp fetch_order
+[ 167]        :                                       
+[ 168]    0476:                                       SUITE:
+[ 169]    0476: B4 00                                 mov ah, 0
+[ 170]    0478: A0 B2 03                              mov al, day_num
+[ 171]    047B: BB D0 07                              mov bx, 2000
+[ 172]    047E: F7 E3                                 mul bx
+[ 173]    0480: 01 06 B0 03                           add room_price, ax
+[ 174]    0484: EB C1                                 jmp fetch_order
+[ 175]        :                                       
+[ 176]    0486:                                       LARGE_ROOM:
+[ 177]    0486: B4 00                                 mov ah, 0
+[ 178]    0488: A0 B2 03                              mov al, day_num
+[ 179]    048B: BB DC 05                              mov bx, 1500
+[ 180]    048E: F7 E3                                 mul bx
+[ 181]    0490: 01 06 B0 03                           add room_price, ax
+[ 182]    0494: EB B1                                 jmp fetch_order
+[ 183]        :                                       
+[ 184]    0496:                                       finish:
+[ 185]    0496: BA 66 01                              mov dx, offset CrLf
+[ 186]    0499: B4 09                                 mov ah, 9
+[ 187]    049B: CD 21                                 int 21h
+[ 188]        :                                       
+[ 189]    049D: BA 69 01                              mov dx, offset totalbill
+[ 190]    04A0: B4 09                                 mov ah, 9
+[ 191]    04A2: CD 21                                 int 21h
+[ 192]    04A4: A1 B0 03                              mov ax, room_price
+[ 193]    04A7: E8 25 00                              call OUTDEC
+[ 194]        :                                       
+[ 195]        :                                       ; --- OUTHEX (Week 1 + Week 7) ---
+[ 196]        :                                       ; shows the bill as a booking reference in hex
+[ 197]        :                                       ; ROL is used inside OUTHEX (covers Week 7 rotate)
+[ 198]    04AA: BA 81 01                              mov dx, offset ref_msg
+[ 199]    04AD: B4 09                                 mov ah, 9
+[ 200]    04AF: CD 21                                 int 21h
+[ 201]    04B1: A1 B0 03                              mov ax, room_price
+[ 202]    04B4: E8 48 00                              call OUTHEX
+[ 203]        :                                       
+[ 204]    04B7: BA 66 01                              mov dx, offset CrLf
+[ 205]    04BA: B4 09                                 mov ah, 9
+[ 206]    04BC: CD 21                                 int 21h
+[ 207]        :                                       
+[ 208]        :                                       ; --- XOR (Week 6) ---
+[ 209]        :                                       ; resets bill to zero for next customer
+[ 210]    04BE: 33 C0                                 xor ax, ax
+[ 211]    04C0: A3 B0 03                              mov word ptr room_price, ax
+[ 212]    04C3: C6 06 B3 03 00                        mov room_count, 0
+[ 213]        :                                       
+[ 214]    04C8: E9 ED FE                              jmp start
+[ 215]        :                                       
+[ 216]        :                                       ;===== Exit =====
+[ 217]    04CB:                                       FORTH_CHOICE:
+[ 218]    04CB: B4 4C                                 mov ah, 4Ch
+[ 219]    04CD: CD 21                                 int 21h
+[ 220]        :                                       
+[ 221]        :                                       ;===== OUTDEC - original, no change =====
+[ 222]    04CF:                                       OUTDEC PROC
+[ 223]    04CF: 50                                    PUSH  AX
+[ 224]    04D0: 53                                    PUSH  BX
+[ 225]    04D1: 51                                    PUSH  CX
+[ 226]    04D2: 52                                    PUSH  DX
+[ 227]    04D3: 0B C0                                 OR    AX, AX
+[ 228]    04D5: 7D 0A                                 JGE   @END_IF1
+[ 229]    04D7: 50                                    PUSH  AX
+[ 230]    04D8: B2 2D                                 MOV   DL, '-'
+[ 231]    04DA: B4 02                                 MOV   AH, 2
+[ 232]    04DC: CD 21                                 INT   21H
+[ 233]    04DE: 58                                    POP   AX
+[ 234]    04DF: F7 D8                                 NEG   AX
+[ 235]    04E1:                                       @END_IF1:
+[ 236]    04E1: 33 C9                                 XOR   CX, CX
+[ 237]    04E3: BB 0A 00                              MOV   BX, 10
+[ 238]    04E6:                                       @REPEAT1:
+[ 239]    04E6: 33 D2                                 XOR   DX, DX
+[ 240]    04E8: F7 F3                                 DIV   BX
+[ 241]    04EA: 52                                    PUSH  DX
+[ 242]    04EB: 41                                    INC   CX
+[ 243]    04EC: 0B C0                                 OR    AX, AX
+[ 244]    04EE: 75 F6                                 JNE   @REPEAT1
+[ 245]    04F0: B4 02                                 MOV   AH, 2
+[ 246]    04F2:                                       @PRINT_LOOP:
+[ 247]    04F2: 5A                                    POP   DX
+[ 248]    04F3: 80 CA 30                              OR    DL, 30H
+[ 249]    04F6: CD 21                                 INT   21H
+[ 250]    04F8: E2 F8                                 LOOP  @PRINT_LOOP
+[ 251]    04FA: 5A                                    POP   DX
+[ 252]    04FB: 59                                    POP   CX
+[ 253]    04FC: 5B                                    POP   BX
+[ 254]    04FD: 58                                    POP   AX
+[ 255]    04FE: C3                                    RET
+[ 256]        :                                       OUTDEC ENDP
+[ 257]        :                                       
+[ 258]        :                                       ;===== OUTHEX - new procedure (Week 1 + Week 7) =====
+[ 259]        :                                       ; takes the bill number and shows it in hexadecimal
+[ 260]        :                                       ; uses ROL to read each digit one by one
+[ 261]        :                                       ; uses AND to keep only the part we need each time
+[ 262]    04FF:                                       OUTHEX PROC
+[ 263]    04FF: 50                                    PUSH  AX
+[ 264]    0500: 53                                    PUSH  BX
+[ 265]    0501: 51                                    PUSH  CX
+[ 266]    0502: 52                                    PUSH  DX
+[ 267]    0503: 8B D8                                 mov   bx, ax
+[ 268]    0505: B9 04 00                              mov   cx, 4
+[ 269]    0508:                                       @HEX_LOOP:
+[ 270]    0508: D1 C3                                 rol   bx, 1
+[ 271]    050A: D1 C3                                 rol   bx, 1
+[ 272]    050C: D1 C3                                 rol   bx, 1
+[ 273]    050E: D1 C3                                 rol   bx, 1
+[ 274]    0510: 8A D3                                 mov   dl, bl
+[ 275]    0512: 80 E2 0F                              and   dl, 0Fh
+[ 276]    0515: 80 FA 0A                              cmp   dl, 10
+[ 277]    0518: 7C 05                                 jl    @IS_NUM
+[ 278]    051A: 80 C2 37                              add   dl, 'A' - 10
+[ 279]    051D: EB 03                                 jmp   @PRINT_IT
+[ 280]    051F:                                       @IS_NUM:
+[ 281]    051F: 80 C2 30                              add   dl, '0'
+[ 282]    0522:                                       @PRINT_IT:
+[ 283]    0522: B4 02                                 mov   ah, 2
+[ 284]    0524: CD 21                                 int   21h
+[ 285]    0526: E2 E0                                 loop  @HEX_LOOP
+[ 286]    0528: 5A                                    POP   DX
+[ 287]    0529: 59                                    POP   CX
+[ 288]    052A: 5B                                    POP   BX
+[ 289]    052B: 58                                    POP   AX
+[ 290]    052C: C3                                    RET
+[ 291]        :                                       OUTHEX ENDP
+[ 292]        :                                       
+[ 293]        :                                       ;===== INDEC - original, no change =====
+[ 294]    052D:                                       INDEC PROC
+[ 295]    052D: 53                                    PUSH  BX
+[ 296]    052E: 51                                    PUSH  CX
+[ 297]    052F: 52                                    PUSH  DX
+[ 298]    0530:                                       @BEGIN:
+[ 299]    0530: B4 02                                 MOV   AH, 2
+[ 300]    0532: B2 3F                                 MOV   DL, '?'
+[ 301]    0534: CD 21                                 INT   21H
+[ 302]    0536: 33 DB                                 XOR   BX, BX
+[ 303]    0538: 33 C9                                 XOR   CX, CX
+[ 304]    053A: B4 01                                 MOV   AH, 1
+[ 305]    053C: CD 21                                 INT   21H
+[ 306]    053E: 3C 2D                                 CMP   AL, '-'
+[ 307]    0540: 74 06                                 JE    @MINUS
+[ 308]    0542: 3C 2B                                 CMP   AL, '+'
+[ 309]    0544: 74 05                                 JE    @PLUS
+[ 310]    0546: EB 05                                 JMP   @REPEAT2
+[ 311]    0548:                                       @MINUS:
+[ 312]    0548: B9 01 00                              MOV   CX, 1
+[ 313]    054B:                                       @PLUS:
+[ 314]    054B: CD 21                                 INT   21H
+[ 315]    054D:                                       @REPEAT2:
+[ 316]    054D: 3C 30                                 CMP   AL, '0'
+[ 317]    054F: 7C 24                                 JNGE  @NOT_DIGIT
+[ 318]    0551: 3C 39                                 CMP   AL, '9'
+[ 319]    0553: 7F 20                                 JNLE  @NOT_DIGIT
+[ 320]    0555: 25 0F 00                              AND   AX, 000FH
+[ 321]    0558: 50                                    PUSH  AX
+[ 322]    0559: B8 0A 00                              MOV   AX, 10
+[ 323]    055C: F7 E3                                 MUL   BX
+[ 324]    055E: 5B                                    POP   BX
+[ 325]    055F: 03 D8                                 ADD   BX, AX
+[ 326]    0561: B4 01                                 MOV   AH, 1
+[ 327]    0563: CD 21                                 INT   21H
+[ 328]    0565: 3C 0D                                 CMP   AL, 0DH
+[ 329]    0567: 75 E4                                 JNE   @REPEAT2
+[ 330]    0569: 8B C3                                 MOV   AX, BX
+[ 331]    056B: 0B C9                                 OR    CX, CX
+[ 332]    056D: 74 02                                 JE    @EXIT
+[ 333]    056F: F7 D8                                 NEG   AX
+[ 334]    0571:                                       @EXIT:
+[ 335]    0571: 5A                                    POP   DX
+[ 336]    0572: 59                                    POP   CX
+[ 337]    0573: 5B                                    POP   BX
+[ 338]    0574: C3                                    RET
+[ 339]    0575:                                       @NOT_DIGIT:
+[ 340]    0575: 3C 0D                                 cmp   al, 0Dh
+[ 341]    0577: 74 F8                                 je    @EXIT
+[ 342]    0579: B4 02                                 MOV   AH, 2
+[ 343]    057B: B2 0D                                 MOV   DL, 0DH
+[ 344]    057D: CD 21                                 INT   21H
+[ 345]    057F: B2 0A                                 MOV   DL, 0AH
+[ 346]    0581: CD 21                                 INT   21H
+[ 347]    0583: EB AB                                 JMP   @BEGIN
+[ 348]        :                                       INDEC ENDP
+[ 349]        :                                       
+[ 350]        :                                       end begin
+[ 351]        :                                       
+ 
+===================================================================================================
+ 
+
+
+
+
+===================================================================================================
